@@ -1,135 +1,455 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111827">
-  <meta name="description" content="The Ministry of Good Vibes: an officially unofficial institution dedicated to naps, doing nothing, and beautifully unnecessary projects.">
-  <meta property="og:title" content="The Ministry of Good Vibes">
-  <meta property="og:description" content="Help Someone Do Nothing. A tiny rebellion against being busy.">
-  <meta property="og:type" content="website">
-  <title>The Ministry of Good Vibes — Help Someone Do Nothing</title>
-  <style>
-    :root{--ink:#172033;--muted:#697386;--paper:#fbf8f1;--cream:#f3ecdc;--orange:#ff744d;--yellow:#f6cb65;--mint:#b9dfcf;--line:#e6dfd2;--white:#fffdf8}
-    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--paper);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-    a{color:inherit} .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
-    .topbar{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid var(--line);font-size:13px;font-weight:750;letter-spacing:.04em}
-    .seal{display:flex;gap:10px;align-items:center}.sealmark{width:34px;height:34px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;font-size:18px}
-    .nav{display:flex;gap:24px;color:var(--muted)}.nav a{text-decoration:none}.nav a:hover{color:var(--orange)}
-    .hero{display:grid;grid-template-columns:1.04fr .96fr;gap:46px;align-items:center;padding:76px 0 84px}
-    .eyebrow{display:inline-flex;align-items:center;gap:8px;background:#fff0df;border:1px solid #f4d8c0;padding:8px 12px;border-radius:99px;color:#995035;font-size:11px;font-weight:850;letter-spacing:.12em;text-transform:uppercase}
-    h1{font-size:clamp(48px,7vw,86px);line-height:.94;letter-spacing:-.075em;margin:22px 0 18px;max-width:680px}
-    h1 span{color:var(--orange)} .lead{font-size:19px;line-height:1.65;color:#596274;max-width:530px}
-    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 19px;border-radius:12px;text-decoration:none;font-weight:800;font-size:14px;border:1px solid var(--ink);transition:.2s}
-    .btn.primary{background:var(--ink);color:white}.btn.secondary{background:transparent}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px #17203318}
-    .micro{font-size:12px;color:var(--muted);margin-top:15px}
-    .poster{position:relative;min-height:410px;border-radius:28px;background:var(--mint);overflow:hidden;display:grid;place-items:center;border:1px solid #9dcab8}
-    .sun{position:absolute;width:175px;height:175px;background:var(--yellow);border-radius:50%;right:48px;top:38px;box-shadow:0 0 0 18px #f6cb6533}
-    .cloud{position:absolute;background:#fffdf8;border-radius:40px;width:120px;height:28px;left:42px;top:82px}.cloud:before,.cloud:after{content:"";position:absolute;background:#fffdf8;border-radius:50%}.cloud:before{width:45px;height:45px;left:18px;top:-20px}.cloud:after{width:35px;height:35px;left:54px;top:-12px}
-    .hammock{position:absolute;width:310px;height:130px;left:50%;top:51%;transform:translate(-50%,-20%);border-bottom:7px solid #9b6047;border-radius:0 0 50% 50%;z-index:2}
-    .rope{position:absolute;width:5px;height:145px;background:#9b6047;top:33%;left:18%;transform:rotate(-18deg)}.rope.r{left:82%;transform:rotate(18deg)}
-    .person{position:absolute;z-index:3;left:50%;top:48%;transform:translate(-50%,-50%) rotate(-7deg);font-size:92px;filter:drop-shadow(0 8px 0 #0000000d)}
-    .poster-note{position:absolute;z-index:4;bottom:22px;left:24px;background:var(--white);padding:11px 14px;border-radius:10px;font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;transform:rotate(-3deg);box-shadow:0 5px 16px #17203312}
-    .stamp{position:absolute;right:22px;bottom:25px;border:2px dashed #567e70;color:#456d5f;border-radius:50%;width:92px;height:92px;display:grid;place-items:center;text-align:center;font-size:10px;font-weight:900;line-height:1.25;transform:rotate(12deg)}
-    .ticker{background:var(--ink);color:#fff;padding:15px 0;overflow:hidden;white-space:nowrap;font-size:12px;font-weight:850;letter-spacing:.16em;text-transform:uppercase}.ticker span{color:var(--yellow);padding:0 18px}
-    section{padding:82px 0}.section-head{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-bottom:30px}.kicker{color:#bd6245;text-transform:uppercase;font-size:11px;font-weight:900;letter-spacing:.16em}
-    h2{font-size:clamp(32px,4vw,48px);letter-spacing:-.055em;line-height:1.02;margin:10px 0 0}.section-desc{max-width:370px;color:var(--muted);line-height:1.6;font-size:14px}
-    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:24px;min-height:300px;display:flex;flex-direction:column;transition:.2s}.card:hover{transform:translateY(-5px);box-shadow:0 16px 35px #1720330d}
-    .card-icon{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;font-size:29px;margin-bottom:25px}.c1{background:#ffeadf}.c2{background:#e5f2e9}.c3{background:#fff1c9}
-    .card small{color:#a45a42;font-weight:900;text-transform:uppercase;letter-spacing:.12em;font-size:10px}.card h3{font-size:23px;letter-spacing:-.04em;margin:8px 0}.card p{color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 20px}.card a{margin-top:auto;text-decoration:none;font-weight:850;font-size:13px}.card a:hover{color:#bd6245}
-    .manifesto{background:var(--cream);border-radius:26px;padding:46px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.manifesto h2{max-width:430px}.manifesto p{font-size:16px;line-height:1.75;color:#626b78}.principles{display:grid;gap:12px}.principle{display:flex;gap:13px;align-items:center;padding:14px 16px;background:#ffffffa8;border:1px solid #e8dfce;border-radius:12px;font-weight:750;font-size:14px}.number{width:28px;height:28px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;font-size:12px}
-    .support{background:var(--ink);color:white;border-radius:28px;padding:52px;position:relative;overflow:hidden}.support:after{content:"☼";position:absolute;right:22px;top:-85px;font-size:260px;color:#ffffff08;pointer-events:none}
-    .support .kicker{color:var(--yellow)}.support h2{max-width:620px}.support p{color:#c6cbd4;max-width:620px;line-height:1.7}.support-grid{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center;position:relative;z-index:1}
-    .support-list{display:grid;gap:10px}.support-option{border:1px solid #ffffff26;border-radius:13px;padding:14px 16px;display:flex;justify-content:space-between;gap:10px;align-items:center;color:#fff}.support-option strong{font-size:14px}.support-option span{font-size:12px;color:#c6cbd4}
-    .support-note{font-size:11px!important;color:#aeb6c4!important;margin-top:16px}
-    .faq{display:grid;grid-template-columns:.7fr 1.3fr;gap:50px}.faq-list{display:grid;gap:10px}.faq details{background:var(--white);border:1px solid var(--line);border-radius:13px;padding:17px 19px}.faq summary{font-weight:800;cursor:pointer;font-size:14px}.faq details p{color:var(--muted);line-height:1.6;font-size:13px;margin-bottom:0}
-    footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot strong{color:var(--ink)}
-    .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#172033;color:white;padding:13px 18px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;box-shadow:0 8px 30px #0003;z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}
-    @media(max-width:760px){.nav{display:none}.hero{grid-template-columns:1fr;padding:55px 0 60px;gap:35px}.poster{min-height:330px}.cards{grid-template-columns:1fr}.section-head,.manifesto,.support-grid,.faq{grid-template-columns:1fr;display:grid}.manifesto,.support{padding:30px 24px}.section-head{gap:12px}section{padding:60px 0}.stamp{width:78px;height:78px}.hammock{width:250px}.person{font-size:76px}}
-    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Ministry of Good Vibes</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#100d25;
+  --panel:#1b1640;
+  --yellow:#ffe34d;
+  --pink:#ff4fc8;
+  --cyan:#4ce5ff;
+  --green:#73ff9a;
+  --white:#f8f6ff;
+  --muted:#b9b3d2;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:radial-gradient(ellipse at 75% 5%,#33206b,transparent 35%),var(--bg);
+  color:var(--white);
+  font-family:'DM Sans',sans-serif;
+}
+a{text-decoration:none;color:inherit}
+.wrap{width:min(1160px,calc(100% - 38px));margin:auto}
+
+/* TOP TICKER */
+.topline{
+  background:#080713;
+  overflow:hidden;
+  white-space:nowrap;
+  border-bottom:1px solid #30284f;
+}
+.marquee{
+  display:flex;
+  width:max-content;
+  animation:scroll 32s linear infinite;
+}
+.marquee span{
+  padding:13px 20px;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+.marquee b{color:var(--yellow)}
+@keyframes scroll{
+  to{transform:translateX(-50%)}
+}
+
+/* HEADER */
+header{
+  height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+.brand{
+  font-size:17px;
+  font-weight:900;
+  letter-spacing:-1px;
+}
+.logo{
+  display:inline-grid;
+  place-items:center;
+  width:39px;
+  height:39px;
+  margin-right:9px;
+  border-radius:13px;
+  background:var(--yellow);
+  color:#17112c;
+  font-size:23px;
+  vertical-align:middle;
+}
+nav{display:flex;gap:22px}
+nav a{font-size:13px;color:var(--muted)}
+nav a:hover{color:var(--yellow)}
+.status{
+  border:1px solid #4b4272;
+  border-radius:30px;
+  padding:9px 13px;
+  font-size:10px;
+  color:var(--green);
+}
+
+/* HERO */
+.hero{padding:35px 0 55px}
+.intro{
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:30px;
+  margin-bottom:25px;
+}
+.kicker{
+  font-size:11px;
+  color:var(--cyan);
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+h1{
+  font-size:clamp(38px,6vw,65px);
+  line-height:.98;
+  letter-spacing:-4px;
+  margin:12px 0;
+}
+h1 em{font-style:normal;color:var(--yellow)}
+.intro p{
+  max-width:330px;
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.7;
+}
+.hero-image{
+  overflow:hidden;
+  border:1px solid #51457c;
+  border-radius:22px;
+  box-shadow:0 25px 80px #05030d99;
+}
+.hero-image img{
+  display:block;
+  width:100%;
+  height:auto;
+}
+.caption{
+  padding:14px 20px;
+  background:#17112f;
+  font-size:10px;
+  letter-spacing:1px;
+  color:#c9c2e4;
+}
+.caption strong{color:var(--yellow)}
+
+/* CARDS */
+section{padding:55px 0}
+.section-title{
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:25px;
+  margin-bottom:25px;
+}
+h2{
+  font-size:clamp(30px,4vw,44px);
+  letter-spacing:-2px;
+  margin:9px 0;
+}
+.section-title p{
+  max-width:300px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+}
+.cards{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+}
+.card{
+  min-height:250px;
+  padding:20px;
+  border:1px solid #39305f;
+  border-radius:18px;
+  background:linear-gradient(145deg,#241c4c,#17122f);
+  transition:.2s;
+}
+.card:nth-child(2){
+  background:linear-gradient(145deg,#3b174b,#1a1234);
+}
+.card:nth-child(3){
+  background:linear-gradient(145deg,#123b50,#17122f);
+}
+.card:nth-child(4){
+  background:linear-gradient(145deg,#3b3215,#17122f);
+}
+.card:hover{
+  transform:translateY(-6px);
+  border-color:var(--yellow);
+  box-shadow:0 12px 35px #0005;
+}
+.emoji{
+  font-size:52px;
+  margin:20px 0;
+}
+.card small{
+  color:var(--cyan);
+  font-size:10px;
+  letter-spacing:1px;
+}
+.card h3{font-size:20px;margin:0 0 8px}
+.card p{
+  font-size:12px;
+  line-height:1.6;
+  color:var(--muted);
+}
+
+/* SUPPORT */
+.banner{
+  border:1px solid #574b80;
+  border-radius:22px;
+  padding:40px;
+  background:linear-gradient(110deg,#29175b,#17122f);
+}
+.banner h2{
+  font-size:clamp(30px,4vw,48px);
+}
+.banner p{
+  max-width:600px;
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.7;
+}
+.button{
+  display:inline-block;
+  margin-top:15px;
+  padding:14px 22px;
+  border-radius:30px;
+  background:var(--yellow);
+  color:#17112b;
+  font-weight:900;
+  font-size:13px;
+}
+
+/* MANIFESTO */
+.manifesto{
+  padding:50px 0;
+  border-top:1px solid #39305f;
+}
+.manifesto h2{
+  max-width:800px;
+  line-height:1.15;
+}
+.manifesto span{color:var(--pink)}
+
+/* FAQ */
+.faq{border-top:1px solid #39305f}
+details{
+  border-top:1px solid #39305f;
+  padding:17px 0;
+}
+summary{
+  cursor:pointer;
+  font-size:14px;
+  font-weight:800;
+}
+details p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+}
+footer{
+  border-top:1px solid #39305f;
+  padding:25px 0 35px;
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  color:#9992b6;
+  font-size:10px;
+  letter-spacing:1px;
+}
+
+@media(max-width:850px){
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .intro{align-items:start;flex-direction:column}
+  nav{gap:12px}
+  .status{display:none}
+}
+@media(max-width:600px){
+  header{height:65px}
+  nav{display:none}
+  .cards{grid-template-columns:1fr 1fr;gap:9px}
+  .card{padding:14px;min-height:220px}
+  .card h3{font-size:16px}
+  .emoji{font-size:42px}
+  .section-title{display:block}
+  .banner{padding:25px}
+  footer{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){
+  .marquee{animation:none}
+  html{scroll-behavior:auto}
+}
+</style>
 </head>
+
 <body>
-  <header class="wrap topbar">
-    <div class="seal"><div class="sealmark">☼</div><span>THE MINISTRY OF GOOD VIBES</span></div>
-    <nav class="nav"><a href="#departments">Departments</a><a href="#manifesto">Our mission</a><a href="#support">Support us</a></nav>
-    <a class="btn secondary" href="#support" style="padding:10px 13px;font-size:12px">Make a difference (sort of) ↗</a>
-  </header>
 
-  <main>
-    <div class="wrap hero">
-      <div>
-        <div class="eyebrow">✦ Officially unofficial since right now</div>
-        <h1>Help someone <span>do nothing.</span></h1>
-        <p class="lead">A tiny rebellion against the tyranny of being busy. We are building a better world, one unnecessary nap at a time.</p>
-        <div class="actions"><a class="btn primary" href="#departments">Explore the ministry <span>→</span></a><a class="btn secondary" href="#support">Fund the nonsense</a></div>
-        <div class="micro">No productivity hacks. No hustle culture. Absolutely no meetings that could have been naps.</div>
-      </div>
-      <div class="poster" role="img" aria-label="A person relaxing in a hammock under the sun">
-        <div class="sun"></div><div class="cloud"></div><div class="rope"></div><div class="rope r"></div>
-        <div class="hammock"></div><div class="person">😌</div>
-        <div class="poster-note">Rest is a serious matter</div><div class="stamp">100%<br>UNNECESSARY<br>GOVERNMENT*</div>
-      </div>
+<div class="topline">
+  <div class="marquee">
+    <span>✦ REST IS RESISTANCE</span><b>✳</b>
+    <span>DO LESS, FEEL MORE</span><b>✳</b>
+    <span>YOUR NAP HAS BEEN APPROVED</span><b>✳</b>
+    <span>CHEAP TOYS, PREMIUM JOY</span><b>✳</b>
+    <span>✦ REST IS RESISTANCE</span><b>✳</b>
+    <span>DO LESS, FEEL MORE</span><b>✳</b>
+    <span>YOUR NAP HAS BEEN APPROVED</span><b>✳</b>
+    <span>CHEAP TOYS, PREMIUM JOY</span><b>✳</b>
+  </div>
+</div>
+
+<div class="wrap">
+
+<header>
+  <a class="brand" href="#">
+    <span class="logo">✳</span>
+    THE MINISTRY OF GOOD VIBES
+  </a>
+  <nav>
+    <a href="#vibes">Good Vibes</a>
+    <a href="#manifesto">Our Philosophy</a>
+    <a href="#support">Support</a>
+  </nav>
+  <span class="status">✦ OFFICIALLY UNOFFICIAL</span>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="intro">
+    <div>
+      <div class="kicker">A little nostalgia. A lot of good vibes.</div>
+      <h1>Small things.<br><em>Big happiness.</em></h1>
     </div>
+    <p>
+      Who needs expensive adventures?
+      A retro controller, an old console, a cheap toy
+      and a free afternoon can be more than enough.
+    </p>
+  </div>
 
-    <div class="ticker">REST IS RESISTANCE <span>✳</span> DO LESS, FEEL MORE <span>✳</span> YOUR NAP HAS BEEN APPROVED <span>✳</span> REST IS RESISTANCE <span>✳</span></div>
+  <div class="hero-image">
+    <img src="vibes-hero.png"
+         alt="Retro gaming, PlayStation, controller and cozy entertainment">
+    <div class="caption">
+      <strong>MINISTRY NOTICE #001</strong>
+      — FUN DOESN'T HAVE TO COST A FORTUNE
+    </div>
+  </div>
+</section>
 
-    <section class="wrap" id="departments">
-      <div class="section-head"><div><div class="kicker">Three departments. Zero urgency.</div><h2>Choose your kind<br>of contribution.</h2></div><p class="section-desc">Every great institution needs departments. Ours are dedicated to doing less, with absolutely unnecessary levels of commitment.</p></div>
-      <div class="cards">
-        <article class="card"><div class="card-icon c1">🪙</div><small>Department No. 001</small><h3>The Useless Fund</h3><p>Support wonderfully pointless initiatives: longer lunch breaks, ceremonial staring contests, and the global right to pause.</p><a href="#support" data-toast="The Useless Fund is preparing its paperwork. Support options are coming soon.">Fund the nonsense →</a></article>
-        <article class="card"><div class="card-icon c2">🛋️</div><small>Department No. 002</small><h3>Adopt a Lazy Person</h3><p>Sponsor a fictional professional relaxer. They will do absolutely nothing in your honour. A touching waste of potential.</p><a href="#support" data-toast="Our fictional citizens are being registered. Adoption opens soon.">Meet the citizens →</a></article>
-        <article class="card"><div class="card-icon c3">📦</div><small>Department No. 003</small><h3>Buy Nothing</h3><p>Shop for premium non-products: a box of fresh air, one hour of silence, or a lifetime supply of doing nothing.</p><a href="#support" data-toast="The store is being stocked with absolutely nothing. Opening soon.">Visit the empty store →</a></article>
-      </div>
-    </section>
+<section id="vibes">
+  <div class="section-title">
+    <div>
+      <div class="kicker">The department of affordable happiness</div>
+      <h2>Pick your little joy.</h2>
+    </div>
+    <p>
+      No luxury lifestyle required.
+      Just simple things that make an ordinary day better.
+    </p>
+  </div>
 
-    <section class="wrap" id="manifesto">
-      <div class="manifesto">
-        <div><div class="kicker">The official-ish manifesto</div><h2>We take doing nothing very seriously.</h2><p>Modern life keeps asking for more: more speed, more output, more tabs open. We respectfully propose a radical alternative: take a breath. Look out the window. Let a thought finish loading.</p></div>
-        <div class="principles">
-          <div class="principle"><span class="number">01</span> Rest is not a reward. It is a right.</div>
-          <div class="principle"><span class="number">02</span> Good vibes should have no borders.</div>
-          <div class="principle"><span class="number">03</span> Participation is entirely optional.</div>
-          <div class="principle"><span class="number">04</span> There will be no follow-up meeting.</div>
-        </div>
-      </div>
-    </section>
+  <div class="cards">
 
-    <section class="wrap" id="support">
-      <div class="support">
-        <div class="support-grid">
-          <div><div class="kicker">A small contribution to a large amount of nothing</div><h2>Help keep the good vibes operational.</h2><p>If this made you smile, you can become a founding supporter. Contributions will fund the website, its future silly projects, and the independent creator behind it.</p><p class="support-note">This is an independent satirical project — not a government agency, charity, or nonprofit. No donations are being collected on this preview site.</p></div>
-          <div class="support-list">
-            <div class="support-option"><strong>☕ The Official Coffee Break</strong><span>Small support</span></div>
-            <div class="support-option"><strong>🛌 The Premium Nap</strong><span>Medium support</span></div>
-            <div class="support-option"><strong>🏛️ Minister of Good Vibes</strong><span>Big support</span></div>
-            <button class="btn" style="background:var(--yellow);color:var(--ink);border-color:var(--yellow);cursor:pointer" id="notify">Notify me when support opens ↗</button>
-            <p class="support-note">Payment methods and supporter perks will be added only after availability and legal requirements are checked.</p>
-          </div>
-        </div>
-      </div>
-    </section>
+    <article class="card">
+      <small>01 / PRESS START</small>
+      <div class="emoji">🎮</div>
+      <h3>Old-school controllers</h3>
+      <p>Micro, Sega, PlayStation 1. A few buttons, endless memories.</p>
+    </article>
 
-    <section class="wrap faq">
-      <div><div class="kicker">Questions from the department of questions</div><h2>Frequently<br>unasked questions.</h2></div>
-      <div class="faq-list">
-        <details><summary>Is this a real ministry?</summary><p>No. We are an independent satirical project. The only authority we claim is over our own nap schedule.</p></details>
-        <details><summary>Is this a charity?</summary><p>No. Any future contributions will support this independent website, its projects, and its creator. They will not be represented as charitable donations.</p></details>
-        <details><summary>What do I get if I support?</summary><p>For now, the satisfaction of supporting an unusually committed joke. Any future digital perks will be described clearly before payment.</p></details>
-        <details><summary>Can I just enjoy the site for free?</summary><p>Absolutely. Your presence is enough. Please accept this imaginary certificate of excellent resting.</p></details>
-      </div>
-    </section>
-  </main>
+    <article class="card">
+      <small>02 / GAME ON</small>
+      <div class="emoji">🕹️</div>
+      <h3>Retro gaming</h3>
+      <p>Pixel adventures, old consoles and games that never get old.</p>
+    </article>
 
-  <footer><div class="wrap foot"><div><strong>THE MINISTRY OF GOOD VIBES</strong><br>Help Someone Do Nothing.</div><div>Independent satire. Not a government body, charity, or nonprofit.<br>© <span id="year"></span> — All rights reserved. All naps encouraged.</div></div></footer>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script>
-    const toast = document.getElementById('toast');
-    let toastTimer;
-    function showToast(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),3600)}
-    document.querySelectorAll('[data-toast]').forEach(link=>link.addEventListener('click',()=>showToast(link.dataset.toast)));
-    document.getElementById('notify').addEventListener('click',()=>showToast('Support is not open yet. We are checking the safest way to make it available.'));
-    document.getElementById('year').textContent=new Date().getFullYear();
-  </script>
+    <article class="card">
+      <small>03 / JUST FOR FUN</small>
+      <div class="emoji">🪀</div>
+      <h3>Tiny silly toys</h3>
+      <p>Yo-yos, puzzle cubes, spring toys and pocket-sized distractions.</p>
+    </article>
+
+    <article class="card">
+      <small>04 / SNACK BREAK</small>
+      <div class="emoji">🍿</div>
+      <h3>Movie-night basics</h3>
+      <p>Popcorn, a cozy corner, a silly film and absolutely no plans.</p>
+    </article>
+
+  </div>
+</section>
+
+<section id="support">
+  <div class="banner">
+    <div class="kicker">Help keep the good vibes going</div>
+    <h2>Support the little things.</h2>
+    <p>
+      This is an independent, humorous internet project.
+      If voluntary support becomes available, it will help
+      maintain and improve this website — not fund a charity
+      or promise rewards.
+    </p>
+    <a class="button" href="#faq">See what this is about ↗</a>
+  </div>
+</section>
+
+<section class="manifesto" id="manifesto">
+  <div class="kicker">Our very serious philosophy</div>
+  <h2>
+    Happiness doesn't always come in a fancy box.
+    Sometimes it's an old controller, a cheap toy,
+    and <span>one more round.</span>
+  </h2>
+</section>
+
+<section class="faq" id="faq">
+  <div class="kicker">The small print</div>
+  <h2>Before you press start…</h2>
+
+  <details>
+    <summary>Is this a real charity or government ministry?</summary>
+    <p>
+      No. The Ministry of Good Vibes is an independent satire
+      and entertainment project. It has no official status
+      and does not collect money for beneficiaries.
+    </p>
+  </details>
+
+  <details>
+    <summary>Can I donate right now?</summary>
+    <p>
+      No. There are currently no active payment methods,
+      wallet addresses or contribution forms on this website.
+    </p>
+  </details>
+
+  <details>
+    <summary>What happens if support is introduced later?</summary>
+    <p>
+      Any future voluntary support will be clearly described
+      as support for maintaining and developing this
+      independent project.
+    </p>
+  </details>
+</section>
+
+</main>
+
+<footer>
+  <span>© THE MINISTRY OF GOOD VIBES</span>
+  <span>CHEAP FUN. REAL JOY. ✳</span>
+  <span>PRESS START ON YOUR DAY.</span>
+</footer>
+
+</div>
 </body>
 </html>
