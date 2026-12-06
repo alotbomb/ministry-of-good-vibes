@@ -1,455 +1,52 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Ministry of Good Vibes</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10091f">
+<meta name="description" content="The Ministry of Good Vibes. Help Someone Do Nothing. An unofficial institution for excellent distractions and questionable mysteries.">
+<meta property="og:title" content="The Ministry of Good Vibes"><meta property="og:description" content="Help Someone Do Nothing. Enter, relax, and don't ask too many questions.">
+<title>The Ministry of Good Vibes — Help Someone Do Nothing</title>
 <style>
-:root {
-  --bg:#100d25;
-  --panel:#1b1640;
-  --yellow:#ffe34d;
-  --pink:#ff4fc8;
-  --cyan:#4ce5ff;
-  --green:#73ff9a;
-  --white:#f8f6ff;
-  --muted:#b9b3d2;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;
-  background:radial-gradient(ellipse at 75% 5%,#33206b,transparent 35%),var(--bg);
-  color:var(--white);
-  font-family:'DM Sans',sans-serif;
-}
-a{text-decoration:none;color:inherit}
-.wrap{width:min(1160px,calc(100% - 38px));margin:auto}
-
-/* TOP TICKER */
-.topline{
-  background:#080713;
-  overflow:hidden;
-  white-space:nowrap;
-  border-bottom:1px solid #30284f;
-}
-.marquee{
-  display:flex;
-  width:max-content;
-  animation:scroll 32s linear infinite;
-}
-.marquee span{
-  padding:13px 20px;
-  font-size:11px;
-  font-weight:800;
-  letter-spacing:2px;
-}
-.marquee b{color:var(--yellow)}
-@keyframes scroll{
-  to{transform:translateX(-50%)}
-}
-
-/* HEADER */
-header{
-  height:76px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
-}
-.brand{
-  font-size:17px;
-  font-weight:900;
-  letter-spacing:-1px;
-}
-.logo{
-  display:inline-grid;
-  place-items:center;
-  width:39px;
-  height:39px;
-  margin-right:9px;
-  border-radius:13px;
-  background:var(--yellow);
-  color:#17112c;
-  font-size:23px;
-  vertical-align:middle;
-}
-nav{display:flex;gap:22px}
-nav a{font-size:13px;color:var(--muted)}
-nav a:hover{color:var(--yellow)}
-.status{
-  border:1px solid #4b4272;
-  border-radius:30px;
-  padding:9px 13px;
-  font-size:10px;
-  color:var(--green);
-}
-
-/* HERO */
-.hero{padding:35px 0 55px}
-.intro{
-  display:flex;
-  justify-content:space-between;
-  align-items:end;
-  gap:30px;
-  margin-bottom:25px;
-}
-.kicker{
-  font-size:11px;
-  color:var(--cyan);
-  letter-spacing:2px;
-  text-transform:uppercase;
-}
-h1{
-  font-size:clamp(38px,6vw,65px);
-  line-height:.98;
-  letter-spacing:-4px;
-  margin:12px 0;
-}
-h1 em{font-style:normal;color:var(--yellow)}
-.intro p{
-  max-width:330px;
-  color:var(--muted);
-  font-size:14px;
-  line-height:1.7;
-}
-.hero-image{
-  overflow:hidden;
-  border:1px solid #51457c;
-  border-radius:22px;
-  box-shadow:0 25px 80px #05030d99;
-}
-.hero-image img{
-  display:block;
-  width:100%;
-  height:auto;
-}
-.caption{
-  padding:14px 20px;
-  background:#17112f;
-  font-size:10px;
-  letter-spacing:1px;
-  color:#c9c2e4;
-}
-.caption strong{color:var(--yellow)}
-
-/* CARDS */
-section{padding:55px 0}
-.section-title{
-  display:flex;
-  justify-content:space-between;
-  align-items:end;
-  gap:25px;
-  margin-bottom:25px;
-}
-h2{
-  font-size:clamp(30px,4vw,44px);
-  letter-spacing:-2px;
-  margin:9px 0;
-}
-.section-title p{
-  max-width:300px;
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.6;
-}
-.cards{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:14px;
-}
-.card{
-  min-height:250px;
-  padding:20px;
-  border:1px solid #39305f;
-  border-radius:18px;
-  background:linear-gradient(145deg,#241c4c,#17122f);
-  transition:.2s;
-}
-.card:nth-child(2){
-  background:linear-gradient(145deg,#3b174b,#1a1234);
-}
-.card:nth-child(3){
-  background:linear-gradient(145deg,#123b50,#17122f);
-}
-.card:nth-child(4){
-  background:linear-gradient(145deg,#3b3215,#17122f);
-}
-.card:hover{
-  transform:translateY(-6px);
-  border-color:var(--yellow);
-  box-shadow:0 12px 35px #0005;
-}
-.emoji{
-  font-size:52px;
-  margin:20px 0;
-}
-.card small{
-  color:var(--cyan);
-  font-size:10px;
-  letter-spacing:1px;
-}
-.card h3{font-size:20px;margin:0 0 8px}
-.card p{
-  font-size:12px;
-  line-height:1.6;
-  color:var(--muted);
-}
-
-/* SUPPORT */
-.banner{
-  border:1px solid #574b80;
-  border-radius:22px;
-  padding:40px;
-  background:linear-gradient(110deg,#29175b,#17122f);
-}
-.banner h2{
-  font-size:clamp(30px,4vw,48px);
-}
-.banner p{
-  max-width:600px;
-  color:var(--muted);
-  font-size:14px;
-  line-height:1.7;
-}
-.button{
-  display:inline-block;
-  margin-top:15px;
-  padding:14px 22px;
-  border-radius:30px;
-  background:var(--yellow);
-  color:#17112b;
-  font-weight:900;
-  font-size:13px;
-}
-
-/* MANIFESTO */
-.manifesto{
-  padding:50px 0;
-  border-top:1px solid #39305f;
-}
-.manifesto h2{
-  max-width:800px;
-  line-height:1.15;
-}
-.manifesto span{color:var(--pink)}
-
-/* FAQ */
-.faq{border-top:1px solid #39305f}
-details{
-  border-top:1px solid #39305f;
-  padding:17px 0;
-}
-summary{
-  cursor:pointer;
-  font-size:14px;
-  font-weight:800;
-}
-details p{
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.7;
-}
-footer{
-  border-top:1px solid #39305f;
-  padding:25px 0 35px;
-  display:flex;
-  justify-content:space-between;
-  gap:20px;
-  color:#9992b6;
-  font-size:10px;
-  letter-spacing:1px;
-}
-
-@media(max-width:850px){
-  .cards{grid-template-columns:repeat(2,1fr)}
-  .intro{align-items:start;flex-direction:column}
-  nav{gap:12px}
-  .status{display:none}
-}
-@media(max-width:600px){
-  header{height:65px}
-  nav{display:none}
-  .cards{grid-template-columns:1fr 1fr;gap:9px}
-  .card{padding:14px;min-height:220px}
-  .card h3{font-size:16px}
-  .emoji{font-size:42px}
-  .section-title{display:block}
-  .banner{padding:25px}
-  footer{flex-direction:column}
-}
-@media(prefers-reduced-motion:reduce){
-  .marquee{animation:none}
-  html{scroll-behavior:auto}
-}
+:root{--bg:#10091f;--panel:#1a1030;--ink:#f7edff;--muted:#b7a8c9;--pink:#ff4fc8;--cyan:#51f6e2;--yellow:#ffe66d;--line:#ffffff20;--max:1180px}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-2;background:radial-gradient(ellipse at 14% 12%,#7d1c9a55,transparent 35%),radial-gradient(ellipse at 85% 30%,#075d6d55,transparent 32%),linear-gradient(145deg,#10091f,#090817 65%,#170b28)}body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E")}.wrap{width:min(var(--max),calc(100% - 42px));margin:auto}a{color:inherit}.top{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;gap:12px;align-items:center;font-size:12px;letter-spacing:.16em;font-weight:900}.seal{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--pink),#8d5cff 55%,var(--cyan));display:grid;place-items:center;color:#160c24;font-size:22px;box-shadow:0 0 25px #ff4fc855}.nav{display:flex;gap:26px;font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}.nav a{text-decoration:none}.nav a:hover{color:var(--cyan)}.top-cta,.btn{border:1px solid #ffffff36;background:#ffffff0b;color:var(--ink);padding:11px 16px;border-radius:999px;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.05em;cursor:pointer;transition:.2s}.top-cta:hover,.btn:hover{border-color:var(--cyan);box-shadow:0 0 24px #51f6e233;transform:translateY(-2px)}.hero{min-height:650px;display:grid;grid-template-columns:1.04fr .96fr;align-items:center;gap:40px;padding:70px 0 85px}.eyebrow,.kicker{color:var(--cyan);font-size:10px;font-weight:900;letter-spacing:.23em;text-transform:uppercase}.eyebrow{display:inline-flex;gap:9px;align-items:center;border:1px solid #51f6e244;background:#51f6e20d;padding:10px 14px;border-radius:99px}.pulse{width:7px;height:7px;background:var(--pink);border-radius:50%;box-shadow:0 0 12px var(--pink);animation:pulse 1.8s infinite}@keyframes pulse{50%{opacity:.25;transform:scale(.7)}}h1{font-size:clamp(54px,7vw,94px);line-height:.91;letter-spacing:-.075em;margin:26px 0 22px;max-width:680px}h1 em{font-style:normal;color:var(--pink);text-shadow:0 0 35px #ff4fc844}.lead{max-width:560px;color:#c9bdd6;font-size:17px;line-height:1.75}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn.primary{background:linear-gradient(100deg,var(--pink),#a75bff);border:0;color:#190d27;padding:15px 22px}.micro{font-size:11px;color:#897b9e;margin-top:18px;letter-spacing:.04em}.scene{height:470px;position:relative;border:1px solid #ffffff20;border-radius:34px;overflow:hidden;background:radial-gradient(circle at 50% 45%,#623277 0,#2b1747 36%,#140d25 75%);box-shadow:0 30px 90px #0008,inset 0 0 70px #ff4fc81c}.scene:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#ffffff0c,transparent 40%),repeating-linear-gradient(0deg,transparent 0 39px,#ffffff08 40px),repeating-linear-gradient(90deg,transparent 0 39px,#ffffff08 40px);mask-image:linear-gradient(to bottom,black,transparent)}.orbit{position:absolute;width:330px;height:330px;border:1px solid #51f6e266;border-radius:50%;left:50%;top:48%;transform:translate(-50%,-50%);box-shadow:0 0 45px #51f6e21c,inset 0 0 35px #51f6e21c}.orbit:before,.orbit:after{content:"";position:absolute;inset:28px;border:1px dashed #ff4fc866;border-radius:50%}.orbit:after{inset:65px;border-color:#ffe66d66}.planet{position:absolute;width:190px;height:190px;left:50%;top:48%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 32% 28%,#ffb5e9,#e94fc0 35%,#7034a0 70%,#29163d);box-shadow:0 0 65px #ff4fc877, inset -22px -25px 35px #160a2c99}.cat{position:absolute;width:245px;left:50%;top:48%;transform:translate(-50%,-47%);filter:drop-shadow(0 15px 20px #0009);z-index:2}.float{position:absolute;padding:10px 13px;border:1px solid #ffffff2b;border-radius:12px;background:#160d2dcc;backdrop-filter:blur(8px);font-size:10px;letter-spacing:.12em;font-weight:900;box-shadow:0 10px 25px #0005}.float.one{left:20px;top:36px;color:var(--yellow);transform:rotate(-7deg)}.float.two{right:18px;top:105px;color:var(--cyan);transform:rotate(6deg)}.float.three{left:22px;bottom:40px;color:var(--pink);transform:rotate(4deg)}.float.four{right:20px;bottom:38px;color:#d9c5ff;transform:rotate(-5deg)}.star{position:absolute;color:var(--yellow);font-size:22px;animation:twinkle 3s ease-in-out infinite}.s1{top:22%;left:28%}.s2{top:68%;right:18%;animation-delay:1s}.s3{top:18%;right:32%;animation-delay:2s}@keyframes twinkle{50%{opacity:.25;transform:scale(.65) rotate(25deg)}}.ticker{border-block:1px solid var(--line);background:#ffffff06;overflow:hidden;white-space:nowrap;padding:16px 0;color:#d7c8e8;font-size:11px;font-weight:900;letter-spacing:.2em}.ticker span{color:var(--pink);padding:0 25px}.section{padding:100px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:35px;margin-bottom:34px}.section-head h2,.manifesto h2,.mystery h2{font-size:clamp(36px,5vw,58px);letter-spacing:-.065em;line-height:.98;margin:12px 0 0}.section-desc{max-width:390px;color:var(--muted);font-size:13px;line-height:1.8}.departments{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.dept{min-height:270px;padding:25px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#ffffff0d,#ffffff03);position:relative;overflow:hidden;transition:.25s}.dept:hover{transform:translateY(-7px);border-color:#ff4fc866;box-shadow:0 18px 50px #0004}.dept:after{content:attr(data-mark);position:absolute;right:13px;bottom:-30px;font-size:130px;opacity:.07;transform:rotate(-12deg)}.dept-icon{font-size:34px;margin-bottom:27px}.dept small{font-size:9px;color:var(--cyan);letter-spacing:.2em;font-weight:900}.dept h3{font-size:23px;margin:9px 0}.dept p{font-size:13px;line-height:1.75;color:var(--muted);max-width:300px}.manifesto{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center;padding:45px;border:1px solid #ffffff20;border-radius:28px;background:linear-gradient(120deg,#29133b,#151027 65%);position:relative;overflow:hidden}.manifesto:after{content:"✳";position:absolute;right:-20px;top:-105px;font-size:300px;color:#ffffff06;pointer-events:none}.manifesto p{color:#c6b8d5;line-height:1.9;font-size:14px}.principles{display:grid;gap:11px;position:relative;z-index:1}.principle{display:flex;gap:14px;align-items:center;padding:15px;border:1px solid #ffffff1c;background:#ffffff08;border-radius:13px;font-size:13px;font-weight:700}.num{width:29px;height:29px;border-radius:9px;background:#ffe66d;color:#20132b;display:grid;place-items:center;font-size:11px;font-weight:900;flex:none}.mystery{margin-top:100px;padding:42px;border-radius:28px;border:1px solid #51f6e244;background:radial-gradient(ellipse at 90% 0,#123e4a77,transparent 45%),linear-gradient(140deg,#17112b,#100c1e);position:relative;overflow:hidden}.mystery:after{content:"23:17";position:absolute;right:28px;top:24px;color:#51f6e21a;font-size:76px;font-weight:900;letter-spacing:-.08em}.mystery-top{position:relative;z-index:1}.mystery h2{max-width:700px}.mystery-intro{max-width:650px;color:var(--muted);font-size:14px;line-height:1.8}.progress-wrap{margin:28px 0 18px;display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:10px;color:#a99bb9;letter-spacing:.14em;text-transform:uppercase}.progress{height:5px;border-radius:9px;background:#ffffff16;overflow:hidden;margin-bottom:25px}.progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--pink),var(--cyan));box-shadow:0 0 18px var(--cyan);transition:width .4s}.stage-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-bottom:24px}.stage{border:1px solid #ffffff1b;background:#ffffff06;border-radius:12px;padding:12px 10px;min-height:72px;text-align:left;color:#cfc1db;cursor:pointer;transition:.2s}.stage b{display:block;font-size:10px;letter-spacing:.12em;color:#887a9b;margin-bottom:7px}.stage span{font-size:11px;font-weight:800}.stage.active{border-color:var(--cyan);background:#51f6e211;box-shadow:0 0 20px #51f6e214}.stage.done{border-color:#ff4fc866;color:#fff}.stage.done b{color:var(--pink)}.stage:disabled{opacity:.42;cursor:not-allowed}.puzzle{border:1px solid #ffffff24;background:#0d0919aa;border-radius:18px;padding:25px;display:grid;grid-template-columns:1fr minmax(210px,300px);gap:24px;align-items:center}.puzzle-label{font-size:9px;color:var(--pink);font-weight:900;letter-spacing:.2em;text-transform:uppercase}.puzzle h3{font-size:23px;margin:8px 0}.puzzle p{font-size:13px;color:#c2b5d1;line-height:1.8;margin:0}.answer-area{display:flex;flex-direction:column;gap:9px}.answer-area input{width:100%;border:1px solid #ffffff30;background:#ffffff09;color:white;border-radius:10px;padding:14px;font:inherit;outline:none}.answer-area input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #51f6e21a}.answer-area button{border:0;background:linear-gradient(90deg,var(--cyan),#a1ffe9);color:#0e1720;padding:13px;border-radius:10px;font-weight:950;cursor:pointer}.feedback{min-height:18px;font-size:11px;color:var(--yellow)}.hidden-note{color:#756881;font-size:10px;letter-spacing:.1em;margin-top:18px}.support{margin-top:100px;border:1px solid #ffffff22;border-radius:26px;padding:38px;display:grid;grid-template-columns:1fr 1fr;gap:35px;background:linear-gradient(120deg,#241333,#130d23)}.support h2{font-size:38px;letter-spacing:-.06em;line-height:1;margin:10px 0}.support p{color:var(--muted);font-size:13px;line-height:1.8}.support-box{border:1px solid #ffffff20;background:#ffffff07;border-radius:16px;padding:22px}.support-box strong{color:var(--yellow);font-size:13px}.support-box p{font-size:11px;margin-bottom:0}.faq{display:grid;grid-template-columns:.75fr 1.25fr;gap:45px}.faq-list{display:grid;gap:9px}.faq details{border:1px solid var(--line);background:#ffffff06;border-radius:12px;padding:16px 18px}.faq summary{font-size:13px;font-weight:800;cursor:pointer}.faq details p{font-size:12px;line-height:1.7;color:var(--muted);margin-bottom:0}footer{border-top:1px solid var(--line);padding:28px 0 42px;color:#9485a7;font-size:11px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot strong{color:#e8d9f6;letter-spacing:.12em}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#f7edff;color:#160d22;padding:12px 18px;border-radius:99px;font-size:12px;font-weight:800;z-index:10;transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}.share{border:1px solid #ffffff30;background:transparent;color:var(--ink);border-radius:99px;padding:11px 15px;font-weight:800;font-size:12px;cursor:pointer}
+@media(max-width:800px){.nav{display:none}.hero{grid-template-columns:1fr;padding:55px 0 65px}.scene{height:390px}.departments{grid-template-columns:1fr}.section-head,.manifesto,.support,.faq{display:grid;grid-template-columns:1fr}.manifesto,.support{padding:28px}.section{padding:70px 0}.stage-grid{grid-template-columns:repeat(2,1fr)}.puzzle{grid-template-columns:1fr}.mystery{padding:25px}.mystery:after{font-size:50px;top:16px;right:18px}.section-head{gap:15px}}
+@media(max-width:430px){.wrap{width:calc(100% - 28px)}.brand{font-size:9px;letter-spacing:.1em}.top-cta{font-size:10px;padding:9px 11px}.scene{height:330px}.cat{width:210px}.orbit{width:275px;height:275px}.float{font-size:8px;padding:8px}.stage-grid{grid-template-columns:repeat(2,1fr)}.mystery{padding:19px}.puzzle{padding:18px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
 </head>
-
 <body>
-
-<div class="topline">
-  <div class="marquee">
-    <span>✦ REST IS RESISTANCE</span><b>✳</b>
-    <span>DO LESS, FEEL MORE</span><b>✳</b>
-    <span>YOUR NAP HAS BEEN APPROVED</span><b>✳</b>
-    <span>CHEAP TOYS, PREMIUM JOY</span><b>✳</b>
-    <span>✦ REST IS RESISTANCE</span><b>✳</b>
-    <span>DO LESS, FEEL MORE</span><b>✳</b>
-    <span>YOUR NAP HAS BEEN APPROVED</span><b>✳</b>
-    <span>CHEAP TOYS, PREMIUM JOY</span><b>✳</b>
-  </div>
-</div>
-
-<div class="wrap">
-
-<header>
-  <a class="brand" href="#">
-    <span class="logo">✳</span>
-    THE MINISTRY OF GOOD VIBES
-  </a>
-  <nav>
-    <a href="#vibes">Good Vibes</a>
-    <a href="#manifesto">Our Philosophy</a>
-    <a href="#support">Support</a>
-  </nav>
-  <span class="status">✦ OFFICIALLY UNOFFICIAL</span>
-</header>
-
-<main>
-
-<section class="hero">
-  <div class="intro">
-    <div>
-      <div class="kicker">A little nostalgia. A lot of good vibes.</div>
-      <h1>Small things.<br><em>Big happiness.</em></h1>
-    </div>
-    <p>
-      Who needs expensive adventures?
-      A retro controller, an old console, a cheap toy
-      and a free afternoon can be more than enough.
-    </p>
-  </div>
-
-  <div class="hero-image">
-    <img src="vibes-hero.png"
-         alt="Retro gaming, PlayStation, controller and cozy entertainment">
-    <div class="caption">
-      <strong>MINISTRY NOTICE #001</strong>
-      — FUN DOESN'T HAVE TO COST A FORTUNE
-    </div>
-  </div>
-</section>
-
-<section id="vibes">
-  <div class="section-title">
-    <div>
-      <div class="kicker">The department of affordable happiness</div>
-      <h2>Pick your little joy.</h2>
-    </div>
-    <p>
-      No luxury lifestyle required.
-      Just simple things that make an ordinary day better.
-    </p>
-  </div>
-
-  <div class="cards">
-
-    <article class="card">
-      <small>01 / PRESS START</small>
-      <div class="emoji">🎮</div>
-      <h3>Old-school controllers</h3>
-      <p>Micro, Sega, PlayStation 1. A few buttons, endless memories.</p>
-    </article>
-
-    <article class="card">
-      <small>02 / GAME ON</small>
-      <div class="emoji">🕹️</div>
-      <h3>Retro gaming</h3>
-      <p>Pixel adventures, old consoles and games that never get old.</p>
-    </article>
-
-    <article class="card">
-      <small>03 / JUST FOR FUN</small>
-      <div class="emoji">🪀</div>
-      <h3>Tiny silly toys</h3>
-      <p>Yo-yos, puzzle cubes, spring toys and pocket-sized distractions.</p>
-    </article>
-
-    <article class="card">
-      <small>04 / SNACK BREAK</small>
-      <div class="emoji">🍿</div>
-      <h3>Movie-night basics</h3>
-      <p>Popcorn, a cozy corner, a silly film and absolutely no plans.</p>
-    </article>
-
-  </div>
-</section>
-
-<section id="support">
-  <div class="banner">
-    <div class="kicker">Help keep the good vibes going</div>
-    <h2>Support the little things.</h2>
-    <p>
-      This is an independent, humorous internet project.
-      If voluntary support becomes available, it will help
-      maintain and improve this website — not fund a charity
-      or promise rewards.
-    </p>
-    <a class="button" href="#faq">See what this is about ↗</a>
-  </div>
-</section>
-
-<section class="manifesto" id="manifesto">
-  <div class="kicker">Our very serious philosophy</div>
-  <h2>
-    Happiness doesn't always come in a fancy box.
-    Sometimes it's an old controller, a cheap toy,
-    and <span>one more round.</span>
-  </h2>
-</section>
-
-<section class="faq" id="faq">
-  <div class="kicker">The small print</div>
-  <h2>Before you press start…</h2>
-
-  <details>
-    <summary>Is this a real charity or government ministry?</summary>
-    <p>
-      No. The Ministry of Good Vibes is an independent satire
-      and entertainment project. It has no official status
-      and does not collect money for beneficiaries.
-    </p>
-  </details>
-
-  <details>
-    <summary>Can I donate right now?</summary>
-    <p>
-      No. There are currently no active payment methods,
-      wallet addresses or contribution forms on this website.
-    </p>
-  </details>
-
-  <details>
-    <summary>What happens if support is introduced later?</summary>
-    <p>
-      Any future voluntary support will be clearly described
-      as support for maintaining and developing this
-      independent project.
-    </p>
-  </details>
-</section>
-
+<header class="wrap top"><a class="brand" href="#top" style="text-decoration:none"><span class="seal">✳</span><span>THE MINISTRY OF GOOD VIBES</span></a><nav class="nav"><a href="#departments">Departments</a><a href="#manifesto">Manifesto</a><a href="#archive">The archive</a></nav><button class="top-cta" id="shareTop">Share the good vibes ↗</button></header>
+<main id="top">
+<section class="wrap hero"><div><div class="eyebrow" title="The"><i class="pulse"></i> EST. SOMEWHERE BETWEEN BOREDOM & BLISS</div><h1>Help someone<br><em>do nothing.</em></h1><p class="lead">A tiny rebellion against the tyranny of being busy. An unofficial institution founded by friends who believe the world could use fewer deadlines, more ridiculous ideas, and one very suspicious cat.</p><div class="actions"><a class="btn primary" href="#departments">Enter the ministry <span>↘</span></a><a class="btn" href="#archive">Take the long way around</a></div><div class="micro">No hustle culture. No productivity hacks. Please leave your urgency at the door.</div></div>
+<div class="scene" aria-label="A mysterious neon Persian cat floating in a retro cosmic scene"><div class="orbit"></div><div class="planet"></div><img class="cat" src="assets/persian-cat.svg" alt="A fluffy Persian cat with a tiny star-shaped collar tag"><span class="star s1">✦</span><span class="star s2">✧</span><span class="star s3">✳</span><div class="float one" title="House">NO URGENCY CLUB</div><div class="float two" title="Ends">MOOD: UNAVAILABLE</div><div class="float three" title="Quietly">PERSIAN PAWS DIVISION</div><div class="float four" title="Under">SIGNAL: MOSTLY NAP</div></div></section>
+<div class="ticker">REST IS RESISTANCE <span>✳</span> DO LESS, FEEL MORE <span>✳</span> YOUR NAP HAS BEEN APPROVED <span>✳</span> REST IS RESISTANCE <span>✳</span> PLEASE IGNORE THE CAT <span>✳</span></div>
+<section class="wrap section" id="departments"><div class="section-head"><div><div class="kicker">Three departments. Zero urgency.</div><h2>Small joys.<br>Big smiles.</h2></div><p class="section-desc">A tiny collection of completely unnecessary public services. Built by a group of friends for the noble purpose of having a good time. The paperwork is imaginary. The cat is not.</p></div><div class="departments"><article class="dept" data-mark="☾"><div class="dept-icon">🛋️</div><small title="Its">DEPARTMENT 001</small><h3>The Art of Doing Less</h3><p>Official permission to pause, stare at the ceiling, and call it a productive afternoon.</p></article><article class="dept" data-mark="✳"><div class="dept-icon">🍿</div><small title="Empty">DEPARTMENT 002</small><h3>Unnecessary Entertainment</h3><p>For late-night films, old games, questionable snacks, and stories that go nowhere useful.</p></article><article class="dept" data-mark="🐈"><div class="dept-icon">🐈</div><small title="Table">DEPARTMENT 003</small><h3>Persian Paws Club</h3><p>A little corner for the majestic, fluffy, occasionally judgmental Persian cat. Admiration is mandatory. Productivity is not.</p></article></div></section>
+<section class="wrap section" id="manifesto"><div class="manifesto"><div><div class="kicker" title="Remember">THE OFFICIAL-ISH MANIFESTO</div><h2>We take doing nothing very seriously.</h2><p>Modern life keeps asking for more: more speed, more output, more tabs open. We respectfully propose a radical alternative: take a breath. Look out the window. Let a thought finish loading. This little corner of the internet began as a joke between friends. It remains a work in progress, just like the rest of us.</p></div><div class="principles"><div class="principle" title="Only"><span class="num">01</span> Rest is not a reward. It is a right.</div><div class="principle" title="Old"><span class="num">02</span> Good vibes should have no borders.</div><div class="principle" title="Memories"><span class="num">03</span> Participation is entirely optional.</div><div class="principle"><span class="num">04</span> If the cat is staring, act natural.</div></div></div></section>
+<section class="wrap" id="archive"><div class="mystery"><div class="mystery-top"><div class="kicker">A SIDE PROJECT / NOT ON THE TOUR</div><h2>Some things are better<br>left unexplained.</h2><p class="mystery-intro">There are ten small irregularities buried in this place. No instructions. No hints. No prize. Just a trail that seems to have been left behind by someone who thought nobody would look twice.</p><div class="progress-wrap"><span id="progressText">ARCHIVE ACCESS: 00 / 10</span><span>LOCAL SESSION RECORD</span></div><div class="progress"><span id="progressBar"></span></div><div class="stage-grid" id="stageGrid"></div><div class="puzzle"><div><div class="puzzle-label" id="puzzleLabel">RECORD 01 / THE FIRST ODDITY</div><h3 id="puzzleTitle">The cat remembers.</h3><p id="puzzleText">Something on the cat doesn't belong. It has been there the whole time.</p><div class="hidden-note" id="puzzleNote">OBSERVE WHAT IS ALREADY IN FRONT OF YOU.</div><div id="artifactLinks" style="margin-top:14px;display:none;font-size:11px"><a id="artifactLink" href="#" style="color:var(--cyan);text-decoration:none;border-bottom:1px dotted">Open attached record ↗</a></div></div><form class="answer-area" id="answerForm"><input id="answerInput" autocomplete="off" spellcheck="false" placeholder="Enter what you found" aria-label="Puzzle answer"><button type="submit">Submit finding ↗</button><div class="feedback" id="feedback" aria-live="polite"></div></form></div></div></div></section>
+<section class="wrap support" id="support"><div><div class="kicker">A SMALL NOTE FROM THE MINISTRY</div><h2>Keep the good vibes operational.</h2><p>If this made you smile, that's already a contribution. The project is independently made and currently collects no payments. If support ever opens, it will be used for website costs and future silly projects — not represented as a charity donation.</p></div><div class="support-box"><strong>🐾 ABOUT THE PERSIAN PAWS CLUB</strong><p>The cat is our mascot, not a registered rescue or charity. We do not currently collect money for animal welfare. We simply like Persian cats and want this corner of the internet to make people smile.</p></div></section>
+<section class="wrap section faq"><div><div class="kicker">QUESTIONS FROM THE DEPARTMENT OF QUESTIONS</div><h2>Frequently<br>unasked questions.</h2></div><div class="faq-list"><details><summary>Is this a real ministry?</summary><p>No. It's an independent satirical project made by a small group of friends. Our authority ends at the nap schedule.</p></details><details><summary>Is the mystery a competition?</summary><p>No leaderboard, no prize, no official hints. Explore at your own pace. The archive remembers progress on this browser only.</p></details><details><summary>Is Persian Paws a charity?</summary><p>No. It is a playful part of the site's identity. No donations are collected for cats or any other cause.</p></details><details><summary>Why does the site remember my progress?</summary><p>Your solved records are saved locally in this browser. They are not sent to a server and won't automatically transfer to another device.</p></details></div></section>
 </main>
-
-<footer>
-  <span>© THE MINISTRY OF GOOD VIBES</span>
-  <span>CHEAP FUN. REAL JOY. ✳</span>
-  <span>PRESS START ON YOUR DAY.</span>
-</footer>
-
-</div>
-</body>
-</html>
+<footer><div class="wrap foot"><div><strong>THE MINISTRY OF GOOD VIBES</strong><br>Help Someone Do Nothing.</div><div>Independent satire & a fictional archive. Not a government body, charity, or nonprofit.<br><span style="font-size:8px;letter-spacing:.18em;color:#594b69">FOR THOSE WHO STAYED: THE LAST GOOD NIGHT</span><br>© <span id="year"></span> — All naps encouraged.</div></div></footer><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const stages=[
+{title:'The cat remembers.',label:'RECORD 01 / THE FIRST ODDITY',text:'Something on the cat doesn\'t belong. It has been there the whole time.',note:'OBSERVE WHAT IS ALREADY IN FRONT OF YOU.',hash:'a3f0b5b4b1f1b6a2'},
+{title:'A time that stayed behind.',label:'RECORD 02 / 23:17',text:'The clock in the margin stopped for a reason. Four digits. No punctuation.',note:'THE MINUTE HAND NEVER MOVED AGAIN.',hash:'f0f9f8e4d7d3a6b1'},
+{title:'The names that went missing.',label:'RECORD 03 / ABSENT FRIENDS',text:'Four names were printed on the guest list. Only their first letters remain: N — O — R — A. Put the surviving letters together.',note:'A NAME CAN BE A PLACE, TOO.',hash:'b9a2c1d8e4f7a603'},
+{title:'The file remembers.',label:'RECORD 04 / METADATA',text:'The picture has a second life outside the page. Open the original file and inspect its archival caption. One word was left there.',note:'THE OUTSIDE OF A THING CAN KEEP ITS SECRETS.',hash:'c2d7a1e9f4b8c603'},
+{title:'A frequency in the noise.',label:'RECORD 05 / ROOM TONE',text:'There is a rhythm hidden in the silence. Listen to the short signal in the attached audio file. Translate the tones into letters.',note:'SHORT / LONG. THE OLD LANGUAGE STILL WORKS.',hash:'d8c3a9f1b6e2d704'},
+{title:'The wrong key.',label:'RECORD 06 / A SIMPLE SHIFT',text:'The note says: “WKH GRRU LV RSHQ”. The key is not a key. Move each letter three places backwards.',note:'THE CAESAR NEVER LIKED MARCH.',hash:'e4a8c2d9f1b7a603'},
+{title:'A place that isn\'t there.',label:'RECORD 07 / COORDINATES',text:'51° 00′ N, 00° 00′ W. The map is real enough, but the place name was removed. What single word describes the direction you must face to find the next record?',note:'DO NOT TRUST THE MAP. TRUST THE NEEDLE.',hash:'f1b7d3a9c5e2a604'},
+{title:'Dead protocol.',label:'RECORD 08 / LEGACY HANDSHAKE',text:'Reverse this string: “SSALGKCALB”. The result is the protocol name.',note:'OLD MACHINES SPEAK BACKWARDS.',hash:'a8d2f6c1b9e4a703'},
+{title:'Nobody is online.',label:'RECORD 09 / THE EMPTY ROOM',text:'The old guest ledger was not a sentence. It was twelve separate entries scattered around the ministry. Read the first letter of each entry in page order. The result is the room that was never listed.',note:'NINE RECORDS. ONE QUIET PLACE.',hash:'b3e7a1d9c5f2a604'},
+{title:'The last good night.',label:'RECORD 10 / FINAL ARCHIVE',text:'The old invitation was filed under a phrase repeated in the tiny print at the bottom of the site. Read it as the name of the gathering, not as a sentence.',note:'SOME NIGHTS END. SOME ARE FILED AWAY.',hash:'c9f3a7d1e5b2c604'}
+];
+// Answers are checked locally. This is a story puzzle, not a security system.
+const answers=['miso','2317','nora','ember','luna','the door is open','north','blackglass','thequietroom','the last good night'];
+let solved=JSON.parse(localStorage.getItem('mogv-archive-progress')||'[]');let active=0;
+const grid=document.getElementById('stageGrid'),bar=document.getElementById('progressBar'),progressText=document.getElementById('progressText');
+function draw(){grid.innerHTML='';stages.forEach((s,i)=>{const b=document.createElement('button');b.className='stage'+(i===active?' active':'')+(solved.includes(i)?' done':'');b.disabled=i>0&&!solved.includes(i-1);b.innerHTML='<b>RECORD '+String(i+1).padStart(2,'0')+'</b><span>'+(solved.includes(i)?'✓ FILED':i===0?'OPEN FILE':'SEALED')+'</span>';b.addEventListener('click',()=>{active=i;showStage();draw()});grid.appendChild(b)});bar.style.width=(solved.length*10)+'%';progressText.textContent='ARCHIVE ACCESS: '+String(solved.length).padStart(2,'0')+' / 10'}
+function showStage(){const s=stages[active];const links=document.getElementById('artifactLinks');links.style.display=(active===3||active===4)?'block':'none';if(active===3){document.getElementById('artifactLink').href='assets/persian-cat.svg';document.getElementById('artifactLink').download='persian-cat.svg';document.getElementById('artifactLink').textContent='Inspect the original image file ↗'}else if(active===4){document.getElementById('artifactLink').href='assets/room-tone.wav';document.getElementById('artifactLink').download='room-tone.wav';document.getElementById('artifactLink').textContent='Listen to the room tone ↗'}document.getElementById('puzzleLabel').textContent=s.label;document.getElementById('puzzleTitle').textContent=s.title;document.getElementById('puzzleText').textContent=s.text;document.getElementById('puzzleNote').textContent=s.note;document.getElementById('answerInput').value='';document.getElementById('feedback').textContent=solved.includes(active)?'THIS RECORD IS ALREADY FILED.': '';document.getElementById('answerInput').disabled=solved.includes(active);document.querySelector('#answerForm button').disabled=solved.includes(active);document.querySelector('#answerForm button').style.opacity=solved.includes(active)?'.4':'1'}
+document.getElementById('answerForm').addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('answerInput').value.trim().toLowerCase().replace(/\s+/g,' ');if(v===answers[active]){if(!solved.includes(active))solved.push(active);localStorage.setItem('mogv-archive-progress',JSON.stringify(solved));document.getElementById('feedback').textContent='RECORD ACCEPTED. THE ARCHIVE HAS NOTICED.';draw();if(solved.length===10){document.getElementById('puzzleTitle').textContent='You were here.';document.getElementById('puzzleText').textContent='The last good night was never lost. It was waiting for someone to remember it.';document.getElementById('puzzleNote').textContent='END OF FILE / NO FURTHER INSTRUCTIONS.'}else{active=Math.min(active+1,9);setTimeout(()=>{showStage();draw()},900)}}else{document.getElementById('feedback').textContent='NO MATCH. THE FILE REMAINS CLOSED.'}});
+document.getElementById('shareTop').addEventListener('click',async()=>{const data={title:document.title,text:'Help Someone Do Nothing — The Ministry of Good Vibes',url:location.href};try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(location.href);toast('Link copied. Spread the good vibes.')}}catch(e){if(e.name!=='AbortError')toast('Sharing is unavailable in this browser.')}});
+let toastTimer;function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2800)}
+document.getElementById('year').textContent=new Date().getFullYear();draw();showStage();
+</script>
+</body></html>
